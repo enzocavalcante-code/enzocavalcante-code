@@ -18,11 +18,21 @@ BADGES = [
     ("gmail", "gmail", "gmail", "#000000"),
 ]
 
+# Mesmas medidas dos botões "for-the-badge" do shields.io
 H = 28            # altura do botão
 ICON = 14         # tamanho do símbolo
-PAD = 10          # margem lateral
+LEFT = 9          # margem à esquerda do símbolo
 GAP = 9           # espaço entre símbolo e texto
-CHAR = 7.4        # largura média por letra (10px negrito + espaçamento)
+RIGHT = 12        # margem à direita do texto
+SPACING = 1.25    # espaço extra entre letras
+
+# largura de cada letra em Verdana negrito 10px
+VERDANA_BOLD = {
+    "a": 6.68, "b": 6.99, "c": 5.88, "d": 6.99, "e": 6.64, "f": 4.25, "g": 6.99,
+    "h": 7.12, "i": 3.42, "j": 4.03, "k": 6.71, "l": 3.42, "m": 10.67, "n": 7.12,
+    "o": 6.87, "p": 6.99, "q": 6.99, "r": 4.97, "s": 5.93, "t": 4.82, "u": 7.12,
+    "v": 6.50, "w": 9.79, "x": 6.69, "y": 6.50, "z": 5.97,
+}
 
 
 def icon_path(slug):
@@ -38,18 +48,19 @@ def icon_path(slug):
 
 
 def badge(label, path_d, color):
-    text_w = round(len(label) * CHAR)
-    tx = PAD + ICON + GAP
-    W = tx + text_w + PAD
+    text_w = sum(VERDANA_BOLD.get(c, 7) for c in label) + SPACING * len(label)
+    tx = LEFT + ICON + GAP
+    W = round(tx + text_w + RIGHT, 2)
     s = ICON / 24                                     # os símbolos têm 24x24
-    iy = (H - ICON) / 2
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-        f'<rect width="{W}" height="{H}" fill="{color}"/>'
-        f'<path transform="translate({PAD} {iy}) scale({s})" d="{path_d}" fill="#FFFFFF"/>'
-        f'<text x="{tx}" y="{H/2 + 3.6}" textLength="{text_w}" lengthAdjust="spacing" '
-        f'font-family="Verdana, \'DejaVu Sans\', Geneva, sans-serif" font-size="10" font-weight="700" '
-        f'fill="#FFFFFF">{label}</text>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" role="img" aria-label="{label}">'
+        f'<title>{label}</title>'
+        f'<g shape-rendering="crispEdges"><rect width="{W}" height="{H}" fill="{color}"/></g>'
+        f'<path transform="translate({LEFT} {(H - ICON) / 2}) scale({s})" d="{path_d}" fill="#fff"/>'
+        f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" '
+        f'text-rendering="geometricPrecision" font-size="100">'
+        f'<text transform="scale(.1)" x="{round((tx + text_w / 2) * 10, 1)}" y="175" '
+        f'textLength="{round(text_w * 10, 1)}" font-weight="bold">{label}</text></g>'
         f'</svg>'
     )
 
