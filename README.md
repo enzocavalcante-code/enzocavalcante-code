@@ -9,7 +9,7 @@ looking for internships
 learn more about me here:
 
 <a href="https://www.linkedin.com/in/enzocavalcante"><img src="assets/badge-linkedin.svg?v=2" alt="LinkedIn"></a>
-<a href="mailto:enzocavalcanteprofissional@gmail.com"><img src="assets/badge-gmail.svg?v=2" alt="Gmail"></a>
+<a href="mailto:enzocavalcanteprofissional@gmail.com"><img src="assets/badge-gmail.svg?v=3" alt="Gmail"></a>
 
 <p>
   <img src="assets/icons/javascript.png" width="18" height="18" alt="JavaScript" title="JavaScript">&nbsp;

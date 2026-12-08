@@ -15,7 +15,7 @@ ICONS_URL = "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/{slug}.svg"
 BADGES = [
     ("github", "github", "github", "#000000"),
     ("linkedin", "linkedin", "linkedin", "#0A66C2"),
-    ("gmail", "gmail", "gmail", "#000000"),
+    ("gmail", "gmail", "gmail", "#EA4335"),
 ]
 
 # Mesmas medidas dos botões "for-the-badge" do shields.io
