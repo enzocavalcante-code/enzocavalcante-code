@@ -1,13 +1,6 @@
 <p align="center">
   <img src="assets/banner4.png" alt="Paisagem em preto e branco com uma torre de observação entre montanhas e pinheiros" width="110%">
 </p>
-<p align="center"><code>&gt;_ ­Full Stack Development Student</code></p>
-
-<p align="center">
-  <a href="https://github.com/enzocavalcante-code"><img src="assets/badge-github.svg" alt="GitHub"></a>
-  <a href="https://www.linkedin.com/in/enzocavalcante"><img src="assets/badge-linkedin.svg" alt="LinkedIn"></a>
-  <a href="mailto:enzocavalcanteprofissional@gmail.com"><img src="assets/badge-gmail.svg" alt="Gmail"></a>
-</p>
 
 ## 🚀 Sobre mim
 
