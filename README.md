@@ -27,20 +27,20 @@ Sou estudante do 3º ano do curso técnico em Desenvolvimento Full Stack da FIAP
 ### 💻 Tecnologias
 
 <p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="40" height="40" alt="JavaScript">&nbsp;
+  <img src="assets/icons/javascript.png" width="40" height="40" alt="JavaScript">&nbsp;
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/github/181717">
     <img src="https://cdn.simpleicons.org/github/ffffff" width="40" height="40" alt="GitHub">
   </picture>&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="40" height="40" alt="Git">&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" width="40" height="40" alt="CSS">&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="40" height="40" alt="HTML">&nbsp;
+  <img src="assets/icons/git.png" width="40" height="40" alt="Git">&nbsp;
+  <img src="assets/icons/css3.png" width="40" height="40" alt="CSS">&nbsp;
+  <img src="assets/icons/html5.png" width="40" height="40" alt="HTML">&nbsp;
   <img src="assets/sql.png" width="40" height="40" alt="SQL">&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="40" height="40" alt="Python">&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="40" height="40" alt="PL/pgSQL">&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="40" height="40" alt="VS Code">&nbsp;
-  <img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/claude-color.png" width="40" height="40" alt="Claude">&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" width="40" height="40" alt="C++">
+  <img src="assets/icons/python.png" width="40" height="40" alt="Python">&nbsp;
+  <img src="assets/icons/postgresql.png" width="40" height="40" alt="PL/pgSQL">&nbsp;
+  <img src="assets/icons/vscode.png" width="40" height="40" alt="VS Code">&nbsp;
+  <img src="assets/icons/claude.png" width="40" height="40" alt="Claude">&nbsp;
+  <img src="assets/icons/cplusplus.png" width="40" height="40" alt="C++">
 </p>
 
 <br>
