@@ -3,7 +3,7 @@
   <img src="assets/about-dark.png" alt="Dotted ASCII drawing of a character" width="140" align="right">
 </picture>
 
-studying full stack development @ fiap school, são paulo<br>
+studying full stack development @ fiap, são paulo<br>
 looking for internships
 
 learn more about me here:
