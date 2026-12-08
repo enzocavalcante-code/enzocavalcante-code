@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/about-light.png">
-  <img src="assets/about-dark.png" alt="Dotted ASCII drawing of a character" width="140" align="right">
+  <img src="assets/about-dark.png" alt="Dotted ASCII drawing of a character" width="200" align="right">
 </picture>
 
 studying full stack development @ fiap, são paulo<br>
