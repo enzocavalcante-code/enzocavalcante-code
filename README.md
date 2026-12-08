@@ -12,14 +12,14 @@ learn more about me here:
 <a href="mailto:enzocavalcanteprofissional@gmail.com"><img src="assets/badge-gmail.svg?v=3" alt="Gmail"></a>
 
 <p>
-  <img src="assets/icons/javascript.png" width="18" height="18" alt="JavaScript" title="JavaScript">&nbsp;
-  <img src="assets/icons/python.png" width="18" height="18" alt="Python" title="Python">&nbsp;
-  <img src="assets/icons/html5.png" width="18" height="18" alt="HTML" title="HTML">&nbsp;
-  <img src="assets/icons/css3.png" width="18" height="18" alt="CSS" title="CSS">&nbsp;
-  <img src="assets/sql.png" width="18" height="18" alt="SQL" title="SQL">&nbsp;
-  <img src="assets/icons/postgresql.png" width="18" height="18" alt="PostgreSQL" title="PostgreSQL">&nbsp;
-  <img src="assets/icons/git.png" width="18" height="18" alt="Git" title="Git">&nbsp;
-  <img src="assets/icons/cplusplus.png" width="18" height="18" alt="C++" title="C++">&nbsp;
-  <img src="assets/icons/vscode.png" width="18" height="18" alt="VS Code" title="VS Code">&nbsp;
-  <img src="assets/icons/claude.png" width="18" height="18" alt="Claude" title="Claude">
+  <img src="assets/icons/javascript.png" width="28" height="28" alt="JavaScript" title="JavaScript">&nbsp;
+  <img src="assets/icons/python.png" width="28" height="28" alt="Python" title="Python">&nbsp;
+  <img src="assets/icons/html5.png" width="28" height="28" alt="HTML" title="HTML">&nbsp;
+  <img src="assets/icons/css3.png" width="28" height="28" alt="CSS" title="CSS">&nbsp;
+  <img src="assets/sql.png" width="28" height="28" alt="SQL" title="SQL">&nbsp;
+  <img src="assets/icons/postgresql.png" width="28" height="28" alt="PostgreSQL" title="PostgreSQL">&nbsp;
+  <img src="assets/icons/git.png" width="28" height="28" alt="Git" title="Git">&nbsp;
+  <img src="assets/icons/cplusplus.png" width="28" height="28" alt="C++" title="C++">&nbsp;
+  <img src="assets/icons/vscode.png" width="28" height="28" alt="VS Code" title="VS Code">&nbsp;
+  <img src="assets/icons/claude.png" width="28" height="28" alt="Claude" title="Claude">
 </p>
