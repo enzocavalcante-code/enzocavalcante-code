@@ -48,7 +48,7 @@ Sou estudante do 3º ano do curso técnico em Desenvolvimento Full Stack da FIAP
 ### 📊 Status
 
 <p align="center">
-  <img src="assets/dashboard.svg" alt="Painel com sequência de contribuições, estatísticas, linguagens mais usadas e gráfico dos últimos 31 dias" width="100%">
+  <img src="assets/dashboard.svg?v=4" alt="Painel com sequência de contribuições, estatísticas, linguagens mais usadas e gráfico dos últimos 31 dias" width="100%">
 </p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=FFFFFF&height=110&section=footer" alt="" width="100%">
