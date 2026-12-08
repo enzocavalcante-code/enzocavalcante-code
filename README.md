@@ -2,8 +2,6 @@
   <img src="assets/banner4.png" alt="Paisagem em preto e branco com uma torre de observação entre montanhas e pinheiros" width="110%">
 </p>
 
-## 🚀 Sobre mim
-
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/about-light.png">
   <img src="assets/about-dark.png" alt="Desenho em pontilhado" width="340" align="right">
