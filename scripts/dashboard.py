@@ -148,20 +148,29 @@ def render(user_data, days):
 
 
 def mini_svg(u, days):
-    """Faixa compacta (assets/status.svg): cinco números e a barra de linguagens numa linha só."""
-    w, h, cell = 700, 52, 86
+    """Faixa compacta (assets/status.svg), no mesmo estilo reto dos botões: números e linguagens numa linha."""
+    w, h, cell = 700, 56, 82
+    black, line = "#000000", "#1F1F1F"
+    verdana = 'font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-weight="bold"'
+
+    def label(x, y, value, anchor="middle"):
+        return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" {verdana} font-size="7.5" '
+                f'letter-spacing="0.8" fill="{GREY}">{value}</text>')
+
     total, _, current, best = streaks(days)
     cc = u["contributionsCollection"]
-    cells = [(total, "contributions"), (current[0], "current streak"), (best[0], "longest streak"),
-             (cc["totalCommitContributions"] + cc["restrictedContributionsCount"], "commits this year"),
+    cells = [(total, "contributions"), (current[0], "streak"), (best[0], "best streak"),
+             (cc["totalCommitContributions"] + cc["restrictedContributionsCount"], "commits"),
              (u["pullRequests"]["totalCount"], "pull requests")]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
-           f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="{BG}" stroke="{BORDER}"/>']
-    for i, (value, label) in enumerate(cells):
+           f'<g shape-rendering="crispEdges"><rect width="{w}" height="{h}" fill="{black}"/>'
+           f'<rect width="{w}" height="2" fill="{WHITE}"/>']
+    out += [f'<rect x="{cell*(i+1)}" y="2" width="1" height="{h-2}" fill="{line}"/>' for i in range(len(cells))]
+    out.append("</g>")
+    for i, (value, name) in enumerate(cells):
         cx = cell * i + cell / 2
-        out.append(text(cx, 24, value, 16, weight=700))
-        out.append(text(cx, 39, label, 9.5, GREY))
-        out.append(f'<line x1="{cell*(i+1)}.5" y1="10" x2="{cell*(i+1)}.5" y2="{h-10}" stroke="{BORDER}"/>')
+        out.append(f'<text x="{cx}" y="29" text-anchor="middle" {verdana} font-size="17" fill="{WHITE}">{value}</text>')
+        out.append(label(cx, 44, name))
 
     sizes = {}
     for repo in u["repositories"]["nodes"]:
@@ -169,23 +178,22 @@ def mini_svg(u, days):
             sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
     langs = sorted(sizes.items(), key=lambda kv: kv[1], reverse=True)
     all_size = sum(sizes.values()) or 1
-    shades = ["#FFFFFF", "#BDBDBD", "#8A8A8A", "#5A5A5A", "#3A3A3A"]
-    x0 = cell * len(cells) + 16
-    bw = w - x0 - 16
-    out.append(f'<clipPath id="mb"><rect x="{x0}" y="15" width="{bw}" height="6" rx="3"/></clipPath>'
-               f'<g clip-path="url(#mb)"><rect x="{x0}" y="15" width="{bw}" height="6" fill="{DIM}"/>')
+    shades = ["#FFFFFF", "#B0B0B0", "#707070", "#454545", "#2A2A2A"]
+    x0 = cell * len(cells) + 18
+    bw = w - x0 - 18
+    out.append(f'<g shape-rendering="crispEdges"><rect x="{x0}" y="18" width="{bw}" height="8" fill="{line}"/>')
     x = x0
     for i, (_, v) in enumerate(langs[:5]):
         seg = bw * v / all_size
-        out.append(f'<rect x="{x:.1f}" y="15" width="{seg+0.5:.1f}" height="6" fill="{shades[i]}"/>')
+        out.append(f'<rect x="{x:.1f}" y="18" width="{seg:.1f}" height="8" fill="{shades[i]}"/>')
         x += seg
     out.append("</g>")
-    step = bw / 3
+    lx = x0                                           # legenda: um item depois do outro
     for i, (name, v) in enumerate(langs[:3]):
-        lx = x0 + step * i
-        out.append(f'<circle cx="{lx+3:.1f}" cy="35.5" r="3" fill="{shades[i]}"/>')
-        out.append(text(f"{lx+10:.1f}", 39, f'<tspan fill="{WHITE}">{name}</tspan> {100*v/all_size:.0f}%',
-                        9.5, GREY, anchor="start"))
+        item = f"{name.lower()} {100*v/all_size:.0f}%"
+        out.append(f'<rect x="{lx:.1f}" y="38" width="6" height="6" fill="{shades[i]}" shape-rendering="crispEdges"/>')
+        out.append(label(f"{lx + 10:.1f}", 44, item.replace(name.lower(), f'<tspan fill="{WHITE}">{name.lower()}</tspan>'), "start"))
+        lx += 10 + len(item) * 5.6 + 12
     return "".join(out) + "</svg>"
 
 
