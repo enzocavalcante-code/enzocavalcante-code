@@ -1,45 +1,25 @@
-<p align="center">
-  <img src="assets/banner4.png" alt="Paisagem em preto e branco com uma torre de observação entre montanhas e pinheiros" width="110%">
-</p>
-
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/about-light.png">
-  <img src="assets/about-dark.png" alt="Desenho em pontilhado" width="340" align="right">
+  <img src="assets/about-dark.png" alt="Dotted ASCII drawing of a character" width="140" align="right">
 </picture>
 
-Sou o **Enzo**, um estudante do ultimo ano no curso técnico em desenvolvimento de sistemas na FIAP.
+studying full stack development @ fiap school, são paulo<br>
+looking for internships
 
-Sou estudante do 3º ano do curso técnico em Desenvolvimento Full Stack da FIAP School, em São Paulo. Meu interesse por tecnologia começou nos jogos, pois desde pequeno um dos meus hobbies sempre foi jogar. A partir disso, comecei a me interessar pela área e, hoje, busco aprender mais todos os dias sobre esse tema que transforma o nosso mundo atual e representa o nosso futuro.
+learn more about me here:
 
-**Estou aberto a oportunidades de estágio!**
+<a href="https://www.linkedin.com/in/enzocavalcante"><img src="assets/badge-linkedin.svg" alt="LinkedIn"></a>
+<a href="mailto:enzocavalcanteprofissional@gmail.com"><img src="assets/badge-gmail.svg" alt="Gmail"></a>
 
-<br clear="right">
-
-### 💻 Tecnologias
-
-<p align="left">
-  <img src="assets/icons/javascript.png" width="40" height="40" alt="JavaScript">&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/github/181717">
-    <img src="https://cdn.simpleicons.org/github/ffffff" width="40" height="40" alt="GitHub">
-  </picture>&nbsp;
-  <img src="assets/icons/git.png" width="40" height="40" alt="Git">&nbsp;
-  <img src="assets/icons/css3.png" width="40" height="40" alt="CSS">&nbsp;
-  <img src="assets/icons/html5.png" width="40" height="40" alt="HTML">&nbsp;
-  <img src="assets/sql.png" width="40" height="40" alt="SQL">&nbsp;
-  <img src="assets/icons/python.png" width="40" height="40" alt="Python">&nbsp;
-  <img src="assets/icons/postgresql.png" width="40" height="40" alt="PL/pgSQL">&nbsp;
-  <img src="assets/icons/vscode.png" width="40" height="40" alt="VS Code">&nbsp;
-  <img src="assets/icons/claude.png" width="40" height="40" alt="Claude">&nbsp;
-  <img src="assets/icons/cplusplus.png" width="40" height="40" alt="C++">
+<p>
+  <img src="assets/icons/javascript.png" width="18" height="18" alt="JavaScript" title="JavaScript">&nbsp;
+  <img src="assets/icons/python.png" width="18" height="18" alt="Python" title="Python">&nbsp;
+  <img src="assets/icons/html5.png" width="18" height="18" alt="HTML" title="HTML">&nbsp;
+  <img src="assets/icons/css3.png" width="18" height="18" alt="CSS" title="CSS">&nbsp;
+  <img src="assets/sql.png" width="18" height="18" alt="SQL" title="SQL">&nbsp;
+  <img src="assets/icons/postgresql.png" width="18" height="18" alt="PostgreSQL" title="PostgreSQL">&nbsp;
+  <img src="assets/icons/git.png" width="18" height="18" alt="Git" title="Git">&nbsp;
+  <img src="assets/icons/cplusplus.png" width="18" height="18" alt="C++" title="C++">&nbsp;
+  <img src="assets/icons/vscode.png" width="18" height="18" alt="VS Code" title="VS Code">&nbsp;
+  <img src="assets/icons/claude.png" width="18" height="18" alt="Claude" title="Claude">
 </p>
-
-<br>
-
-### 📊 Status
-
-<p align="center">
-  <img src="assets/dashboard.svg?v=4" alt="Painel com sequência de contribuições, estatísticas, linguagens mais usadas e gráfico dos últimos 31 dias" width="100%">
-</p>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=FFFFFF&height=110&section=footer" alt="" width="100%">
