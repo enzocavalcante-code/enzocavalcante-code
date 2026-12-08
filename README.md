@@ -48,21 +48,7 @@ Sou estudante do 3º ano do curso técnico em Desenvolvimento Full Stack da FIAP
 ### 📊 Status
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=enzocavalcante-code&hide_border=true&border_radius=6&background=0A0A0A&stroke=2A2A2A&ring=FFFFFF&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=FFFFFF&sideLabels=8A8A8A&dates=6A6A6A" alt="Sequência de contribuições">
-</p>
-
-<p align="center">
-  <img src="assets/stats.svg" width="49%" alt="Estatísticas do GitHub">
-  <img src="assets/langs.svg" width="49%" alt="Linguagens mais usadas">
-</p>
-
-### 📈 Gráfico de atividade
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
-    <img src="assets/activity-dark.svg" alt="Gráfico de contribuições dos últimos 31 dias" width="100%">
-  </picture>
+  <img src="assets/dashboard.svg" alt="Painel com sequência de contribuições, estatísticas, linguagens mais usadas e gráfico dos últimos 31 dias" width="100%">
 </p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=FFFFFF&height=110&section=footer" alt="" width="100%">

@@ -56,14 +56,16 @@ def fetch(user, token):
     return data["data"]["user"]
 
 
-def card(title, inner):
+def card(title, inner, frame=True):
+    body = f'<text x="24" y="38" {FONT} font-size="17" font-weight="600" fill="{WHITE}">{escape(title)}</text>{inner}'
+    if not frame:                                     # só o miolo, para o painel único (dashboard.py)
+        return body
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="6" fill="{BG}" stroke="{BORDER}"/>'
-            f'<text x="24" y="38" {FONT} font-size="17" font-weight="600" fill="{WHITE}">{escape(title)}</text>'
-            f'{inner}</svg>')
+            f'{body}</svg>')
 
 
-def stats_svg(u):
+def stats_svg(u, frame=True):
     cc = u["contributionsCollection"]
     stars = sum(r["stargazerCount"] for r in u["repositories"]["nodes"])
     rows = [
@@ -86,10 +88,10 @@ def stats_svg(u):
     out.append(f'<text x="{cx}" y="{cy+6}" text-anchor="middle" {FONT} font-size="22" font-weight="700" fill="{WHITE}">{total}</text>')
     out.append(f'<text x="{cx}" y="{cy+r+22}" text-anchor="middle" {FONT} font-size="11" fill="{GREY}">contributions</text>')
     name = u.get("name") or u["login"]
-    return card(f"{name}'s GitHub Stats", "".join(out))
+    return card(f"{name}'s GitHub Stats", "".join(out), frame)
 
 
-def langs_svg(u):
+def langs_svg(u, frame=True):
     sizes = {}
     for repo in u["repositories"]["nodes"]:
         for e in repo["languages"]["edges"]:
@@ -115,7 +117,7 @@ def langs_svg(u):
                    f'<tspan fill="{WHITE}" font-weight="600">{escape(name)}</tspan> {100*v/total:.1f}%</text>')
     if not top:
         out.append(f'<text x="24" y="104" {FONT} font-size="12" fill="{GREY}">Nenhuma linguagem encontrada ainda.</text>')
-    return card("Most Used Languages", "".join(out))
+    return card("Most Used Languages", "".join(out), frame)
 
 
 def main():
@@ -134,6 +136,11 @@ def main():
     with open(os.path.join(out_dir, "langs.svg"), "w", encoding="utf-8") as f:
         f.write(langs_svg(data))
     print("Cartões gerados.")
+    if not os.environ.get("SAMPLE"):                  # o painel único usa os mesmos dados
+        import dashboard
+        with open(os.path.join(out_dir, "dashboard.svg"), "w", encoding="utf-8") as f:
+            f.write(dashboard.render(data, dashboard.fetch_all_days(user, token)))
+        print("Painel gerado.")
 
 
 if __name__ == "__main__":
