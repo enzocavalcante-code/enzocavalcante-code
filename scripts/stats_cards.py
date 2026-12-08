@@ -138,8 +138,11 @@ def main():
     print("Cartões gerados.")
     if not os.environ.get("SAMPLE"):                  # o painel único usa os mesmos dados
         import dashboard
+        days = dashboard.fetch_all_days(user, token)
         with open(os.path.join(out_dir, "dashboard.svg"), "w", encoding="utf-8") as f:
-            f.write(dashboard.render(data, dashboard.fetch_all_days(user, token)))
+            f.write(dashboard.render(data, days))
+        with open(os.path.join(out_dir, "status.svg"), "w", encoding="utf-8") as f:
+            f.write(dashboard.mini_svg(data, days))
         print("Painel gerado.")
 
 

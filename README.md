@@ -23,3 +23,5 @@ learn more about me here:
   <img src="assets/icons/vscode.png" width="28" height="28" alt="VS Code" title="VS Code">&nbsp;
   <img src="assets/icons/claude.png" width="28" height="28" alt="Claude" title="Claude">
 </p>
+
+<img src="assets/status.svg" width="100%" alt="GitHub stats: contributions, streaks, commits, pull requests and most used languages">

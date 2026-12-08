@@ -147,6 +147,48 @@ def render(user_data, days):
             f'{graph(days)}</svg>')
 
 
+def mini_svg(u, days):
+    """Faixa compacta (assets/status.svg): cinco números e a barra de linguagens numa linha só."""
+    w, h, cell = 700, 52, 86
+    total, _, current, best = streaks(days)
+    cc = u["contributionsCollection"]
+    cells = [(total, "contributions"), (current[0], "current streak"), (best[0], "longest streak"),
+             (cc["totalCommitContributions"] + cc["restrictedContributionsCount"], "commits this year"),
+             (u["pullRequests"]["totalCount"], "pull requests")]
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+           f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="{BG}" stroke="{BORDER}"/>']
+    for i, (value, label) in enumerate(cells):
+        cx = cell * i + cell / 2
+        out.append(text(cx, 24, value, 16, weight=700))
+        out.append(text(cx, 39, label, 9.5, GREY))
+        out.append(f'<line x1="{cell*(i+1)}.5" y1="10" x2="{cell*(i+1)}.5" y2="{h-10}" stroke="{BORDER}"/>')
+
+    sizes = {}
+    for repo in u["repositories"]["nodes"]:
+        for e in repo["languages"]["edges"]:
+            sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
+    langs = sorted(sizes.items(), key=lambda kv: kv[1], reverse=True)
+    all_size = sum(sizes.values()) or 1
+    shades = ["#FFFFFF", "#BDBDBD", "#8A8A8A", "#5A5A5A", "#3A3A3A"]
+    x0 = cell * len(cells) + 16
+    bw = w - x0 - 16
+    out.append(f'<clipPath id="mb"><rect x="{x0}" y="15" width="{bw}" height="6" rx="3"/></clipPath>'
+               f'<g clip-path="url(#mb)"><rect x="{x0}" y="15" width="{bw}" height="6" fill="{DIM}"/>')
+    x = x0
+    for i, (_, v) in enumerate(langs[:5]):
+        seg = bw * v / all_size
+        out.append(f'<rect x="{x:.1f}" y="15" width="{seg+0.5:.1f}" height="6" fill="{shades[i]}"/>')
+        x += seg
+    out.append("</g>")
+    step = bw / 3
+    for i, (name, v) in enumerate(langs[:3]):
+        lx = x0 + step * i
+        out.append(f'<circle cx="{lx+3:.1f}" cy="35.5" r="3" fill="{shades[i]}"/>')
+        out.append(text(f"{lx+10:.1f}", 39, f'<tspan fill="{WHITE}">{name}</tspan> {100*v/all_size:.0f}%',
+                        9.5, GREY, anchor="start"))
+    return "".join(out) + "</svg>"
+
+
 def main():
     user = os.environ.get("GH_USER")
     token = os.environ.get("GITHUB_TOKEN")
