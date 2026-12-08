@@ -148,7 +148,7 @@ def render(user_data, days):
 
 
 def mini_svg(u, days):
-    """Faixa compacta (assets/status.svg), no mesmo estilo reto dos botões: números e linguagens numa linha."""
+    """Faixa compacta (assets/status-bar.svg), no mesmo estilo reto dos botões: números e linguagens numa linha."""
     w, h, cell = 700, 56, 82
     black, line = "#000000", "#1F1F1F"
     verdana = 'font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-weight="bold"'

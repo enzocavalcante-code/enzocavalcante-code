@@ -141,7 +141,7 @@ def main():
         days = dashboard.fetch_all_days(user, token)
         with open(os.path.join(out_dir, "dashboard.svg"), "w", encoding="utf-8") as f:
             f.write(dashboard.render(data, days))
-        with open(os.path.join(out_dir, "status.svg"), "w", encoding="utf-8") as f:
+        with open(os.path.join(out_dir, "status-bar.svg"), "w", encoding="utf-8") as f:
             f.write(dashboard.mini_svg(data, days))
         print("Painel gerado.")
 
