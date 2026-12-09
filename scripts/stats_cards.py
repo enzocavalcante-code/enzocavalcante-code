@@ -13,6 +13,8 @@ import sys
 import urllib.request
 from html import escape
 
+sys.dont_write_bytecode = True                    # sem __pycache__: ele já quebrou o push do workflow
+
 QUERY = """
 query($login: String!) {
   user(login: $login) {
