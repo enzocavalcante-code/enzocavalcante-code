@@ -15,7 +15,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 from activity_graph import DAYS, nice_max
-from stats_cards import BG, BORDER, DIM, FONT, GREY, WHITE, fetch, langs_svg, stats_svg
+from stats_cards import BG, BORDER, DIM, FONT, GREY, WHITE, fetch, lang_sizes, langs_svg, stats_svg
 
 W, H = 880, 600
 ROW2, ROW3 = 160, 350          # onde começam estatísticas/linguagens e o gráfico
@@ -172,10 +172,7 @@ def mini_svg(u, days):
         out.append(f'<text x="{cx}" y="29" text-anchor="middle" {verdana} font-size="17" fill="{WHITE}">{value}</text>')
         out.append(label(cx, 44, name))
 
-    sizes = {}
-    for repo in u["repositories"]["nodes"]:
-        for e in repo["languages"]["edges"]:
-            sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
+    sizes = lang_sizes(u)
     langs = sorted(sizes.items(), key=lambda kv: kv[1], reverse=True)
     all_size = sum(sizes.values()) or 1
     shades = ["#FFFFFF", "#B0B0B0", "#707070", "#454545", "#2A2A2A"]
