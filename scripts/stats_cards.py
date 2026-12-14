@@ -93,11 +93,18 @@ def stats_svg(u, frame=True):
     return card(f"{name}'s GitHub Stats", "".join(out), frame)
 
 
-def langs_svg(u, frame=True):
+def lang_sizes(u):
+    """Peso de cada linguagem: soma, por repositório, da raiz quadrada dos bytes.
+    Assim um projeto grande não esconde os outros e projetos novos aparecem nas %."""
     sizes = {}
     for repo in u["repositories"]["nodes"]:
         for e in repo["languages"]["edges"]:
-            sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
+            sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"] ** 0.5
+    return sizes
+
+
+def langs_svg(u, frame=True):
+    sizes = lang_sizes(u)
     top = sorted(sizes.items(), key=lambda kv: kv[1], reverse=True)[:8]
     total = sum(v for _, v in top) or 1
     shades = ["#FFFFFF", "#D4D4D4", "#A8A8A8", "#7C7C7C", "#5A5A5A", "#444444", "#333333", "#262626"]
