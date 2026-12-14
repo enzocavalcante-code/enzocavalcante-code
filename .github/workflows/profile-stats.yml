@@ -1,11 +1,13 @@
 name: Atualizar estatísticas do perfil
 
-# Roda a cada 8 horas. As imagens geradas vão para o branch "output",
+# Roda a cada 8 horas (00:45, 08:45 e 16:45 UTC). O minuto 0 é evitado de
+# propósito: no início da hora o GitHub atrasa ou descarta agendamentos.
+# As imagens geradas vão para o branch "output",
 # que é sobrescrito a cada execução com um único commit: o main não
 # recebe commits automáticos e nada disso conta nas contribuições.
 on:
   schedule:
-    - cron: "0 */8 * * *"
+    - cron: "45 */8 * * *"
   workflow_dispatch:
 
 permissions:
