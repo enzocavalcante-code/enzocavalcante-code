@@ -8,7 +8,7 @@ looking for internships
 
 learn more about me here:
 
-<a href="https://portifolio-enzocavalcante.vercel.app"><img src="assets/badge-portfolio.svg" alt="Portfólio"></a>
+<a href="https://enzocavalcante.vercel.app/"><img src="assets/badge-portfolio.svg" alt="Portfólio"></a>
 <a href="https://www.linkedin.com/in/enzocavalcante"><img src="assets/badge-linkedin.svg?v=2" alt="LinkedIn"></a>
 <a href="mailto:enzocavalcanteprofissional@gmail.com"><img src="assets/badge-gmail.svg?v=3" alt="Gmail"></a>
 
